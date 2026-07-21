@@ -83,9 +83,8 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         el.style.transform = 'none';
     });
 }
-
 // ========================================
-// CONTACT FORM validation
+// CONTACT FORM
 // ========================================
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
@@ -98,34 +97,84 @@ function showFormStatus(message, type) {
     formStatus.textContent = message;
     formStatus.className = `form-status ${type}`;
     formStatus.style.display = 'block';
-    setTimeout(() => { formStatus.style.display = 'none'; }, 5000);
+
+    setTimeout(() => {
+        formStatus.style.display = 'none';
+    }, 5000);
 }
 
 if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        const data = new FormData(contactForm);
-        const name = data.get('name');
-        const email = data.get('email');
-        const subject = data.get('subject');
-        const message = data.get('message');
 
+    contactForm.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const formData = new FormData(contactForm);
+
+        const name = formData.get("name");
+        const email = formData.get("email");
+        const subject = formData.get("subject");
+        const message = formData.get("message");
+
+        // Validation
         if (!name || !email || !subject || !message) {
-            e.preventDefault();
-            showFormStatus('Please fill in all fields.', 'error');
+            showFormStatus("Please fill in all fields.", "error");
             return;
         }
+
         if (!isValidEmail(email)) {
-            e.preventDefault();
-            showFormStatus('Please enter a valid email address.', 'error');
+            showFormStatus("Please enter a valid email address.", "error");
             return;
         }
-        // If the Formspree endpoint is a real one, the form will submit normally.
-        // If it's still the placeholder, prevent submission and let the user know.
-        if (contactForm.action.includes('YOUR_FORM_ID')) {
-            e.preventDefault();
-            showFormStatus('Form isn\'t connected yet — add your Formspree endpoint in index.html.', 'error');
+
+        try {
+
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+
+                // Collected information
+                console.log("New Contact Request");
+                console.log("Name:", name);
+                console.log("Email:", email);
+                console.log("Subject:", subject);
+                console.log("Message:", message);
+
+                showFormStatus(
+                    "✅ Message sent successfully! I'll get back to you soon.",
+                    "success"
+                );
+
+                contactForm.reset();
+
+            } else {
+
+                showFormStatus(
+                    "❌ Failed to send message.",
+                    "error"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            showFormStatus(
+                "❌ Network error. Please try again later.",
+                "error"
+            );
+
         }
+
     });
+
 }
 
 console.log('%cPortfolio loaded — no external dependencies.', 'color:#39FF14;font-size:12px;');
