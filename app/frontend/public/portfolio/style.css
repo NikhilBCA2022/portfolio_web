@@ -339,7 +339,7 @@ img { max-width: 100%; display: block; }
     position: relative;
     transition: border-color .25s ease, transform .25s ease;
 }
-.project-card:hover { border-color: rgba(57,255,20,.5); transform: translateY(-4px); }
+.project-card:hover { border-color: rgba(57,255,20,.5); transform: translateY(-4px); box-shadow: 0 0 30px rgba(57,255,20,.6); }
 .project-number {
     font-family: 'JetBrains Mono', monospace;
     color: rgba(57,255,20,.4);
