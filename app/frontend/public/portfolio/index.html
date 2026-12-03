@@ -186,7 +186,7 @@ Intentionally stress-testing systems to identify weaknesses early — so they do
                 <div class="skill-card">
                     <div class="skill-card-header"><span class="skill-icon">☁️</span><h3 class="skill-card-title">Cloud Platforms</h3></div>
                     <ul class="skill-card-list">
-                        <li>AWS (EC2, S3, IAM, Lambda, EKS, ECR)</li>
+                        <li>AWS (EC2, S3, IAM, VPC, Lambda, EKS, ECR, Secrets Manager)</li>
                         <li>Azure Fundamentals</li>
                         
                     </ul>
@@ -196,7 +196,7 @@ Intentionally stress-testing systems to identify weaknesses early — so they do
                     <ul class="skill-card-list">
                         <li>Docker &amp; Docker Compose</li>
                         <li>Kubernetes fundamentals</li>
-                        <li>Helm basics</li>
+                        <li>Helm &amp; Kustomize</li>
                     </ul>
                 </div>
                 <div class="skill-card">
@@ -205,13 +205,13 @@ Intentionally stress-testing systems to identify weaknesses early — so they do
                         <li>GitHub Actions</li>
                         <li>Jenkins basics</li>
                         <li>Argo CD</li>
-                        
+                        <li>DevSecOps scanning (Trivy, Gitleaks, CodeQL)</li>
                     </ul>
                 </div>
                 <div class="skill-card">
                     <div class="skill-card-header"><span class="skill-icon">🔧</span><h3 class="skill-card-title">Infrastructure as Code</h3></div>
                     <ul class="skill-card-list">
-                        <li>Terraform fundamentals</li>
+                        <li>Terraform (modules, remote state, OIDC)</li>
                         <li>Ansible basics</li>
                         <li>CloudFormation (learning)</li>
                     </ul>
@@ -367,6 +367,90 @@ Intentionally stress-testing systems to identify weaknesses early — so they do
                     </p>
                     <div class="project-links">
                         <a href="https://github.com/NikhilBCA2022/K8s" class="project-link" target="_blank" rel="noopener">
+                            <span>View on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">07</div>
+                    <h3 class="project-title">GitOps Microservices Deployment on AWS EKS</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">Terraform</span>
+                        <span class="project-tag">EKS</span>
+                        <span class="project-tag">Helm</span>
+                        <span class="project-tag">Argo CD</span>
+                        <span class="project-tag">GitHub Actions</span>
+                        <span class="project-tag">ECR</span>
+                    </div>
+                    <p class="project-description">
+                        Five-service retail application (Java, Go, Node.js) provisioned on Amazon EKS with Terraform. GitHub Actions builds images tagged with the commit SHA and pushes them to ECR, and Argo CD syncs the Helm releases from Git behind an NGINX Ingress load balancer.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/NikhilBCA2022/ArgocdPractice" class="project-link" target="_blank" rel="noopener">
+                            <span>View on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">08</div>
+                    <h3 class="project-title">Multi-Environment AWS Infrastructure with Terraform</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">Terraform</span>
+                        <span class="project-tag">AWS</span>
+                        <span class="project-tag">VPC</span>
+                        <span class="project-tag">GitHub Actions</span>
+                        <span class="project-tag">OIDC</span>
+                        <span class="project-tag">S3</span>
+                    </div>
+                    <p class="project-description">
+                        Modular Terraform setup for isolated Dev and Prod environments using reusable VPC, subnet, IGW, route table, security group and EC2 modules. Uses S3 remote state and GitHub Actions with AWS OIDC authentication, so no long-lived credentials are stored.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/NikhilBCA2022/terraform-dev-prod-infrastructure" class="project-link" target="_blank" rel="noopener">
+                            <span>View on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">09</div>
+                    <h3 class="project-title">Freshfood — MERN App with DevSecOps on EKS</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">MERN</span>
+                        <span class="project-tag">Docker</span>
+                        <span class="project-tag">EKS</span>
+                        <span class="project-tag">Terraform</span>
+                        <span class="project-tag">GitHub Actions</span>
+                        <span class="project-tag">Trivy</span>
+                    </div>
+                    <p class="project-description">
+                        A food-delivery MERN app from my bachelor's group project (I built the frontend and database layer), later containerized and deployed to Amazon EKS. Includes Terraform provisioning, a CI/CD pipeline with Gitleaks, CodeQL and Trivy scans, and secrets managed with AWS Secrets Manager and IRSA.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/NikhilBCA2022/Freshfood-MERN-" class="project-link" target="_blank" rel="noopener">
+                            <span>View on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">10</div>
+                    <h3 class="project-title">Task Manager Microservices — GitOps with Argo CD</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">Kustomize</span>
+                        <span class="project-tag">Argo CD</span>
+                        <span class="project-tag">Kubernetes</span>
+                        <span class="project-tag">Docker</span>
+                        <span class="project-tag">Node.js</span>
+                        <span class="project-tag">MongoDB</span>
+                    </div>
+                    <p class="project-description">
+                        Five-microservice task manager (API gateway, auth, user, task, notification) with a React frontend, packaged with Kustomize base and dev overlay. Argo CD auto-syncs with prune and self-heal enabled, and the services are exposed through an AWS ALB ingress on EKS.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/NikhilBCA2022/Deploy_MicroServices_EKS-GitOps" class="project-link" target="_blank" rel="noopener">
                             <span>View on GitHub</span>
                         </a>
                     </div>
